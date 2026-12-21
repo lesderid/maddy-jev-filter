@@ -6,7 +6,7 @@ complete one to start from.
 ## Settings
 
 - `api_key_file`: the file with the Jev API key.
-- `model` should be a versioned ID such as `jev-1.14.0`. Thresholds are
+- `model` should be a versioned ID such as `jev-1.16.0`. Thresholds are
   tuned against one model, and aliases like `jev-latest`, the default, move
   to new ones.
 - `timeout_seconds`: how long to wait for Jev (default 10).

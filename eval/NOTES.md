@@ -219,17 +219,17 @@ version's rules.
       filing service's reminders went from 0.57–0.65 to 0.64–0.73, and real
       mail to aliases rose by up to 0.1 as well.
 
-- **v15** (the current `jev-filter.example.json`): fact `risky_attachment`,
-  1 when a part's file name ends in an archive or disk image, program or
-  script, HTML or SVG, or macro Office extension, and three rules that use
-  it or `sender_kept`: `risky-attachment-phishing` and
-  `risky-attachment-spam` (phishing or spam ≥ 0.5, a risky attachment, sender
-  never kept → Junk) and `phishing-new-sender` (phishing ≥ 0.7, sender never
-  kept → Suspicious). Prompted by a "PURCHASE ORDER" mail with a .zip from a
-  freight domain with its own SPF, DKIM and DMARC, signed as an Italian valve
-  maker (phishing 0.76, spam 0.54, transactional 0.73), which no rule
-  caught. Simulated like v13, with the attachment file names from maddy's
-  stored body structure.
+- **v15**: fact `risky_attachment`, 1 when a part's file name ends in an
+  archive or disk image, program or script, HTML or SVG, or macro Office
+  extension, and three rules that use it or `sender_kept`:
+  `risky-attachment-phishing` and `risky-attachment-spam` (phishing or spam
+  ≥ 0.5, a risky attachment, sender never kept → Junk) and
+  `phishing-new-sender` (phishing ≥ 0.7, sender never kept → Suspicious).
+  Prompted by a "PURCHASE ORDER" mail with a .zip from a freight domain
+  with its own SPF, DKIM and DMARC, signed as an Italian valve maker
+  (phishing 0.76, spam 0.54, transactional 0.73), which no rule caught.
+  Simulated like v13, with the attachment file names from maddy's stored
+  body structure.
   - Whole mailbox: 171 messages in Junk with a risky attachment from a sender
     never kept before, 1 from a kept sender. In kept folders, 316 from kept
     senders and 12 from senders never kept: 9 DMARC reports, that purchase
@@ -243,6 +243,20 @@ version's rules.
     card form, an email confirmation, a welcome mail and a test panel
     invitation), so 0.7. Total: spam (2,002) 96.2% Junk,
     0.6% Suspicious, 3.2% INBOX; real mail (3,595) 0 Junk, 8 Suspicious.
+
+- **v16** (the current `jev-filter.example.json`): v15 on `jev-1.16.0`.
+  On 2026-12-18 that was `jev-preview`; `jev-latest` was still 1.14.0. The
+  thresholds weren't tuned again: a full run (about $0.35) may be more than
+  is left on the key. Instead, 30 messages each from Junk and
+  Archive.2026 (`-n 30 -s bump16`, in `model-1.16/` on the mail server)
+  went through both models:
+  - Junk: 30 of 30 to Junk with both.
+  - Archive.2026: Not interested took 5 instead of 2, and nothing else
+    moved. All 3 new ones are from senders with examples. Two were close
+    before (0.87 and 0.89, now 0.98 and 0.91). The third, a blog's essay
+    whose sender's examples are all its book-review posts, went from 0.52
+    to 0.92. So 1.16.0 seems to match a sender's mail more broadly; at
+    ≥ 0.95, 1 of the 3 would still match.
 
 - **Quarantined mail** (`quarantined/` on the mail server): maddy
   quarantined 24 messages for SPF, 6 for DMARC and 9 for missing MX records
@@ -269,10 +283,11 @@ version's rules.
 
 ## Cost
 
-About 112M input tokens ($4.73) on the current key:
+About 112M input tokens ($4.74) on the current key:
 - $1.21 for v2–v6 and the first final check;
 - $2.64 for the full pass over Junk and Old.Junk;
-- $0.88 for v8, v9 and the test of the personal-category question.
+- $0.88 for v8, v9 and the test of the personal-category question;
+- $0.01 for the v16 check (253k tokens).
 
 Plus $0.09 for v1 on another key. A run over the tuning sample (1,500
 messages) costs about $0.10.

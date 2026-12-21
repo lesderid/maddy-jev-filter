@@ -1,6 +1,6 @@
 {
   "api_key_file": "/etc/maddy/jev-filter.key",
-  "model": "jev-1.14.0",
+  "model": "jev-1.16.0",
   "timeout_seconds": 10,
   "max_body_chars": 4000,
   "authserv_id": "mail.example.org",
